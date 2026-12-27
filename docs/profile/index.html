@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>oscal-skills-guardrails — repository profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;600&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{--paper:#f5f5f5;--ink:#2d3142;--muted:#4f5d75;--soft:#5c6578;--accent:#eb6c36;--accent-ink:#b84312;--link:#2e5aa8;--rule:rgba(45,49,66,.10)}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);font-family:Geist,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.55;background:var(--paper)}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:var(--ink);padding:6px 10px;z-index:2}
+.skip:focus{left:8px}
+.banner{background:var(--ink);color:var(--paper);font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:8px 28px;display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
+.page{max-width:1096px;margin:0 auto;padding:36px 28px 80px;width:100%}
+.titleblock{padding:28px 0 22px;border-bottom:1px solid var(--rule)}
+.eyebrow,.fig-eyebrow{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:1.75rem;line-height:1.15;margin:10px 0 6px;letter-spacing:-.01em}
+h2{font-family:Geist,system-ui,sans-serif;font-weight:600;font-size:17px;letter-spacing:-.005em;margin:4px 0 14px}
+h3{font-family:Geist,system-ui,sans-serif;font-weight:600;font-size:14px;margin:22px 0 8px}
+p{margin:0 0 10px;color:var(--ink)}
+.subtitle{color:var(--muted);font-size:14px;max-width:680px;overflow-wrap:anywhere}
+.toc{margin:22px 0 0;padding:14px 0 0}
+.toc ol{margin:8px 0 0;padding-left:20px;columns:2;column-gap:32px}
+.toc li{margin:0 0 4px;break-inside:avoid}
+.toc a{color:var(--link);text-decoration:none}
+.toc a:hover{text-decoration:underline}
+.control-page{margin:30px 0 6px;padding:22px 24px;border:1px solid var(--rule);border-radius:6px;background:#fff}
+.control-page h2{margin:0 0 8px;font-size:15px}
+.control{width:100%;border-collapse:collapse;margin-top:10px;table-layout:fixed}
+.control th{text-align:left;font-weight:500;color:var(--soft);font-size:11px;font-family:"Geist Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;padding:6px 16px 6px 0;vertical-align:top;width:190px}
+.control td{padding:6px 0;border-bottom:1px solid var(--rule);color:var(--ink);overflow-wrap:anywhere;word-break:break-word}
+.control tr:last-child td{border-bottom:0}
+.view{margin-top:52px;padding-top:22px;border-top:1px solid var(--rule)}
+.view-head{display:flex;align-items:baseline;gap:14px;margin:0 0 12px}
+.view-letter{font-family:"Instrument Serif",Georgia,serif;font-size:30px;line-height:1;color:var(--soft);min-width:24px}
+.view-head .fig-eyebrow{margin-bottom:4px}
+.view-head h2{margin:2px 0 0}
+.auth .view-head{margin-bottom:14px}
+.summary{}
+figure{margin:0 0 44px;padding:0}
+.auth figure,.appendix figure{margin-top:26px}
+.view > figure:last-child{margin-bottom:0}
+figcaption{margin-top:12px;max-width:720px}
+figcaption p{color:var(--muted);font-size:13px;margin-bottom:6px}
+.fig-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;min-width:0}
+svg.fig{width:100%;min-width:1040px;height:auto;display:block;background:var(--paper);margin-top:14px}
+.fig-hint{display:none;margin:8px 0 0;color:var(--soft);font-size:12px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:10px;padding-top:10px;border-top:1px solid var(--rule);font-size:11px;color:var(--muted);font-family:"Geist Mono",ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase}
+.lg-item{display:inline-flex;align-items:center;gap:7px}
+.sw{display:inline-block;width:14px;height:10px;border-radius:2px}
+text{font-family:Geist,system-ui,sans-serif}
+text.eyebrow{font-family:"Geist Mono",ui-monospace,monospace;font-size:7.5px;letter-spacing:.12em}
+text.name{font-size:12px;font-weight:600}
+text.sub{font-size:9px}
+text.key,text.mode{font-family:"Geist Mono",ui-monospace,monospace;font-size:8px}
+text.label{font-family:"Geist Mono",ui-monospace,monospace;font-size:8px;letter-spacing:.08em}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;min-width:0}
+table.grid-table{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:13px}
+table.grid-table caption{caption-side:top;text-align:left;font-weight:600;font-size:13px;margin:0 0 8px;color:var(--ink)}
+table.grid-table th{text-align:left;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--soft);padding:6px 12px 6px 0;border-bottom:1px solid var(--rule)}
+table.grid-table td{padding:8px 12px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+ul{margin:6px 0 14px;padding-left:18px}
+li{margin-bottom:5px}
+.ph{background:rgba(235,108,54,.12);color:var(--accent-ink);border-bottom:1px dashed var(--accent);padding:0 2px;border-radius:2px}
+.aside{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:15px;color:var(--muted);margin:40px 0;padding:0 0 0 18px;border-left:2px solid var(--accent)}
+.appendix{margin-top:0;padding-top:0}
+footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--rule);color:var(--muted);font-size:12px}
+footer a{color:var(--link)}
+@media screen and (max-width:720px){
+html,body{overflow-x:hidden}
+.banner{padding:8px 16px;font-size:10px;letter-spacing:.08em;gap:6px}
+.page,main,section,figure,.view{padding-left:0;max-width:100%;min-width:0}
+.page{padding:20px 16px 56px}
+.titleblock{padding:20px 0 16px}
+.toc ol{columns:1}
+.control-page{padding:16px}
+.control,.control tbody,.control tr,.control th,.control td{display:block;width:100%}
+.control th{padding:8px 0 0;letter-spacing:.06em}
+.control td{padding:2px 0 8px}
+.view{margin-top:36px}
+.fig-scroll,.table-wrap{width:100%;max-width:100%;overflow-x:auto}
+.fig-hint{display:block}
+table.grid-table{min-width:0;width:100%;margin-top:8px}
+table.grid-table thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+table.grid-table,table.grid-table tbody,table.grid-table tr,table.grid-table td{display:block;width:100%}
+table.grid-table tr{padding:10px 0;border-bottom:1px solid var(--rule)}
+table.grid-table td{padding:2px 0 8px;border-bottom:0;overflow-wrap:anywhere}
+table.grid-table td::before{content:attr(data-label);display:block;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--soft);margin:0 0 2px}
+table.grid-table tr:last-child{border-bottom:0}
+figcaption,figcaption p{max-width:100%}
+}
+@media print{
+.skip,.toc,.fig-hint{display:none}
+.banner,.control-page,svg.fig,.ph{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.banner{letter-spacing:.06em;font-size:10px;gap:12px;padding:6px 0}
+.page{max-width:none;padding:0}
+.titleblock{padding:12px 0 10px}
+.control-page{break-after:page;margin:14px 0 0;padding:12px 14px}
+.control th,.control td{padding:3px 0}
+.control-page h3{margin:10px 0 4px}
+.control-page ul{margin:4px 0 0}
+.view{break-before:page}
+.view:first-of-type{break-before:auto}
+h2,h3{break-after:avoid}
+figure,table,.table-wrap{break-inside:avoid}
+.fig-scroll{overflow:visible}
+svg.fig{min-width:0;width:100%;max-width:100%}
+}
+@page{size:A4;margin:12mm}
+
+</style>
+</head>
+<body><a class="skip" href="#sec-A">Skip to summary</a>
+<div class="banner"><span>Public — open-source repository · v0.1 · Draft</span><span>oscal-skills-guardrails — repository profile</span>
+</div>
+<main class="page">
+<header class="titleblock">
+<div class="eyebrow">oscal-skills-guardrails — repository profile
+</div>
+<h1>How oscal-skills-guardrails works
+</h1>
+<p class="subtitle">Workflow, tech stack, authentication, data flows, records, and the OSCAL CI gate for AI agent skills.
+</p>
+<nav class="toc" aria-label="Contents">
+<div class="eyebrow">Contents
+</div>
+<ol><li><a href="#sec-A">A · At a glance</a></li><li><a href="#sec-B">B · Workflow</a></li><li><a href="#sec-C">C · Tech stack</a></li><li><a href="#sec-D">D · Authentication</a></li><li><a href="#sec-E">E · Data flow (DFD level 0)</a></li><li><a href="#sec-F">F · Records (ERD level 0)</a></li><li><a href="#sec-G">G · Framework</a></li>
+</ol>
+</nav>
+</header>
+<section class="control-page" id="document-control">
+<h2>Document control
+</h2>
+<div class="table-wrap">
+<table class="control">
+<tbody>
+<tr><th scope="row">Document title</th><td>oscal-skills-guardrails — repository profile</td>
+</tr>
+<tr><th scope="row">Document ID</th><td>RP-OSCAL-SKILLS-GUARDRAILS-20261227</td>
+</tr>
+<tr><th scope="row">Version and status</th><td>0.1 · Draft</td>
+</tr>
+<tr><th scope="row">Classification</th><td>Public — open-source repository</td>
+</tr>
+<tr><th scope="row">Prepared by</th><td>profile-repo skill 1.1.0</td>
+</tr>
+<tr><th scope="row">Owner</th><td><span class="ph">[Add repository owner]</span></td>
+</tr>
+<tr><th scope="row">Reviewers</th><td><span class="ph">[Add reviewers]</span></td>
+</tr>
+<tr><th scope="row">Approver</th><td><span class="ph">[Add approver]</span></td>
+</tr>
+<tr><th scope="row">Distribution</th><td>Public repository readers</td>
+</tr>
+<tr><th scope="row">Source repository</th><td>sw30labs/oscal-skills-guardrails (GitHub)</td>
+</tr>
+<tr><th scope="row">Ref</th><td>main</td>
+</tr>
+<tr><th scope="row">Commit</th><td>be75e6f97ee0356c47ad87660cdb7148c61940ef</td>
+</tr>
+<tr><th scope="row">Snapshot date</th><td>2026-12-27</td>
+</tr>
+<tr><th scope="row">Generated on</th><td>2026-12-27</td>
+</tr>
+<tr><th scope="row">Generated with</th><td>profile-repo skill 1.1.0</td>
+</tr>
+<tr><th scope="row">Next review</th><td>When the OSCAL profile schema or skill-gate workflow changes</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>History
+</h3>
+<div class="table-wrap">
+<table class="grid-table">
+<thead>
+<tr><th scope="col">Version</th><th scope="col">Date</th><th scope="col">Author</th><th scope="col">Change</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="Version">0.1</td><td data-label="Date">2026-12-27</td><td data-label="Author">profile-repo skill 1.1.0</td><td data-label="Change">Initial repository profile from main snapshot be75e6f.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul><li><strong>Built from repository contents only.</strong> Status reflects the 2026-12-27 snapshot.</li>
+</ul>
+</section>
+<section class="view summary" id="sec-A">
+<div class="view-head"><span class="view-letter" aria-hidden="true">A</span>
+<div>
+<div class="fig-eyebrow">A · At a glance
+</div>
+<h2>A lightweight OSCAL-backed policy gate and CLI that validates AI agent skills in CI and locally
+</h2>
+</div>
+</div>
+<p>oscal-skills-guardrails (`skill-guardrails` CLI in `src/deepagent_skill_guardrails/cli.py`) loads OSCAL Skills-Guardrails Profiles (v0.1 schema), evaluates AI agent skills against declarative policy controls, and emits OSCAL Assessment Results.
+</p>
+<p>With only PyYAML (`&gt;=6.0.1`) as a runtime dependency, it runs deterministically in GitHub Actions (`.github/workflows/skill-gate.yml` on Python 3.12 and Node 20) as a PR/push gate, uploading assessment artifacts.
+</p>
+<div class="table-wrap">
+<table class="grid-table">
+<thead>
+<tr><th scope="col">Dimension</th><th scope="col">Repository evidence (2026-12-27)</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="Dimension">Primary purpose</td><td data-label="Repository evidence (2026-12-27)">Enforce OSCAL policy guardrails on AI agent skills and emit OSCAL results</td>
+</tr>
+<tr><td data-label="Dimension">Runtime status</td><td data-label="Repository evidence (2026-12-27)">Running locally &amp; in CI (.github/workflows/skill-gate.yml)</td>
+</tr>
+<tr><td data-label="Dimension">Dependencies</td><td data-label="Repository evidence (2026-12-27)">pyyaml &gt;=6.0.1 (zero heavy runtime dependencies)</td>
+</tr>
+<tr><td data-label="Dimension">License &amp; docs</td><td data-label="Repository evidence (2026-12-27)">Apache-2.0; OSCAL Profile Schema v0.1, ADRs, assumptions register</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul><li><strong>Deterministic CI gate.</strong> skill-gate.yml evaluates skills on every pull request and push.</li><li><strong>OSCAL Assessment Results.</strong> Produces structured OSCAL-aligned compliance evidence artifacts.</li>
+</ul>
+</section>
+<section class="view" id="sec-B">
+<figure id="oscal-skills-guardrails-fig-workflow">
+<div class="view-head"><span class="view-letter" aria-hidden="true">B</span>
+<div>
+<div class="fig-eyebrow">B · Workflow
+</div>
+<h2>From skill files and OSCAL profile through policy evaluation to pass/fail gate and OSCAL results
+</h2>
+</div>
+</div>
+<div class="fig-scroll">
+<svg class="fig" viewBox="0 0 1040 272" role="img" aria-labelledby="oscal-skills-guardrails-fig-workflow-t" xmlns="http://www.w3.org/2000/svg">
+<title id="oscal-skills-guardrails-fig-workflow-t">oscal-skills-guardrails evaluation workflow</title>
+
+<desc>Flow from skill bundles and OSCAL profile through loader, policy evaluator, and CI gate output.</desc>
+
+<defs>
+<marker id="oscal-skills-guardrails-fig-workflow-arrow-muted" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#4f5d75"/></marker>
+
+<marker id="oscal-skills-guardrails-fig-workflow-arrowstart-muted" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#4f5d75"/></marker>
+
+<marker id="oscal-skills-guardrails-fig-workflow-arrow-link" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#2e5aa8"/></marker>
+
+<marker id="oscal-skills-guardrails-fig-workflow-arrowstart-link" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#2e5aa8"/></marker>
+
+<marker id="oscal-skills-guardrails-fig-workflow-arrow-soft" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#5c6578"/></marker>
+
+<marker id="oscal-skills-guardrails-fig-workflow-arrowstart-soft" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#5c6578"/></marker>
+
+<marker id="oscal-skills-guardrails-fig-workflow-arrow-accent" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#eb6c36"/></marker>
+
+<marker id="oscal-skills-guardrails-fig-workflow-arrowstart-accent" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#eb6c36"/></marker>
+</defs>
+
+<path d="M140,104 L140,112 Q140,120 148,120 L304,120" fill="none" stroke="#2e5aa8" stroke-width="1.25" marker-end="url(#oscal-skills-guardrails-fig-workflow-arrow-link)" stroke-linejoin="round" stroke-linecap="round" data-edge="skills->load"/>
+<path d="M140,168 L140,160 Q140,152 148,152 L304,152" fill="none" stroke="#4f5d75" stroke-width="1.25" marker-end="url(#oscal-skills-guardrails-fig-workflow-arrow-muted)" stroke-linejoin="round" stroke-linecap="round" data-edge="prof->load"/>
+<path d="M472,120 L628,120 Q636,120 636,112 L636,104" fill="none" stroke="#4f5d75" stroke-width="1.25" marker-end="url(#oscal-skills-guardrails-fig-workflow-arrow-muted)" stroke-linejoin="round" stroke-linecap="round" data-edge="load->eval"/>
+<path d="M736,64 L832,64" fill="none" stroke="#4f5d75" stroke-width="1.25" marker-end="url(#oscal-skills-guardrails-fig-workflow-arrow-muted)" stroke-linejoin="round" stroke-linecap="round" data-edge="eval->res"/>
+<path d="M916,104 L916,168" fill="none" stroke="#eb6c36" stroke-width="1.25" marker-end="url(#oscal-skills-guardrails-fig-workflow-arrow-accent)" stroke-linejoin="round" stroke-linecap="round" data-edge="res->eng"/>
+<rect x="40" y="24" width="168" height="80" rx="6" fill="#2d3142" fill-opacity="0.03" stroke="#2d3142" stroke-opacity="0.30"/>
+<text x="50" y="50" class="eyebrow" fill="#5c6578">INPUT</text>
+
+<text x="50" y="61" class="name" fill="#2d3142">Agent skills</text>
+
+<text x="50" y="75" class="sub" fill="#4f5d75">SKILL.md &amp; helper</text>
+
+<text x="50" y="86.5" class="sub" fill="#4f5d75">files in repo</text>
+
+<rect x="40" y="168" width="168" height="80" rx="6" fill="#2d3142" fill-opacity="0.05" stroke="#4f5d75"/>
+<text x="50" y="194" class="eyebrow" fill="#5c6578">POLICY</text>
+
+<text x="50" y="205" class="name" fill="#2d3142">OSCAL profile</text>
+
+<text x="50" y="219" class="sub" fill="#4f5d75">v0.1 YAML/JSON</text>
+
+<text x="50" y="230.5" class="sub" fill="#4f5d75">Control rules</text>
+
+<rect x="304" y="24" width="168" height="224" rx="6" fill="#ffffff" stroke="#2d3142"/>
+<text x="314" y="122" class="eyebrow" fill="#5c6578">1 · LOAD</text>
+
+<text x="314" y="133" class="name" fill="#2d3142">OSCAL loader</text>
+
+<text x="314" y="147" class="sub" fill="#4f5d75">Parses profile &amp;</text>
+
+<text x="314" y="158.5" class="sub" fill="#4f5d75">skill registry</text>
+
+<rect x="568" y="24" width="168" height="80" rx="6" fill="#ffffff" stroke="#2d3142"/>
+<text x="578" y="50" class="eyebrow" fill="#5c6578">2 · CHECK</text>
+
+<text x="578" y="61" class="name" fill="#2d3142">Policy engine</text>
+
+<text x="578" y="75" class="sub" fill="#4f5d75">Evaluates controls</text>
+
+<text x="578" y="86.5" class="sub" fill="#4f5d75">Deterministic checks</text>
+
+<rect x="832" y="24" width="168" height="80" rx="6" fill="#eb6c36" fill-opacity="0.10" stroke="#eb6c36"/>
+<text x="842" y="50" class="eyebrow" fill="#5c6578">3 · EMIT</text>
+
+<text x="842" y="61" class="name" fill="#2d3142">OSCAL results</text>
+
+<text x="842" y="75" class="sub" fill="#4f5d75">Assessment JSON</text>
+
+<text x="842" y="86.5" class="sub" fill="#4f5d75">CI pass/fail exit</text>
+
+<rect x="832" y="168" width="168" height="80" rx="6" fill="#4f5d75" fill-opacity="0.10" stroke="#5c6578"/>
+<text x="842" y="194" class="eyebrow" fill="#5c6578">REVIEWER</text>
+
+<text x="842" y="205" class="name" fill="#2d3142">Maintainer</text>
+
+<text x="842" y="219" class="sub" fill="#4f5d75">Reviews CI gate</text>
+
+<text x="842" y="230.5" class="sub" fill="#4f5d75">&amp; skill findings</text>
+
+<rect x="196" y="124" width="48.08" height="14" fill="#f5f5f5"/>
+<text x="220.04" y="134" class="label" fill="#2e5aa8" text-anchor="middle">BUNDLES</text>
+
+<rect x="212" y="156" width="37.2" height="14" fill="#f5f5f5"/>
+<text x="230.6" y="166" class="label" fill="#4f5d75" text-anchor="middle">RULES</text>
+
+<rect x="528" y="124" width="53.52" height="14" fill="#f5f5f5"/>
+<text x="554.76" y="134" class="label" fill="#4f5d75" text-anchor="middle">REGISTRY</text>
+
+<rect x="756" y="48" width="53.52" height="14" fill="#f5f5f5"/>
+<text x="782.76" y="58" class="label" fill="#4f5d75" text-anchor="middle">FINDINGS</text>
+
+<rect x="920" y="128" width="31.76" height="14" fill="#f5f5f5"/>
+<text x="935.88" y="138" class="label" fill="#eb6c36" text-anchor="middle">GATE</text>
+</svg>
+
+</div>
+<p class="fig-hint">Swipe sideways to see the full figure.
+</p>
+<div class="legend"><span class="lg-item"><span class="sw" style="background:rgba(45,49,66,0.03);border:1px solid rgba(45,49,66,0.30)"></span>Outside system</span><span class="lg-item"><span class="sw" style="background:rgba(45,49,66,0.05);border:1px solid #4f5d75"></span>Data store</span><span class="lg-item"><span class="sw" style="background:#ffffff;border:1px solid #2d3142"></span>Step</span><span class="lg-item"><span class="sw" style="background:rgba(235,108,54,0.10);border:1px solid #eb6c36"></span>Main output</span><span class="lg-item"><span class="sw" style="background:rgba(79,93,117,0.10);border:1px solid #5c6578"></span>Person</span><span class="lg-item">
+<svg width="22" height="8" aria-hidden="true">
+<line x1="0" y1="4" x2="22" y2="4" stroke="#2e5aa8" stroke-width="1.25"/></svg>
+crosses the system edge</span><span class="lg-item">
+<svg width="22" height="8" aria-hidden="true">
+<line x1="0" y1="4" x2="22" y2="4" stroke="#4f5d75" stroke-width="1.25"/></svg>
+Internal</span><span class="lg-item">
+<svg width="22" height="8" aria-hidden="true">
+<line x1="0" y1="4" x2="22" y2="4" stroke="#eb6c36" stroke-width="1.25"/></svg>
+Key flow</span>
+</div>
+<figcaption>
+<p>Runs identically via local CLI and .github/workflows/skill-gate.yml.
+</p>
+</figcaption>
+</figure>
+</section>
+<section class="view" id="sec-C">
+<figure id="oscal-skills-guardrails-fig-stack">
+<div class="view-head"><span class="view-letter" aria-hidden="true">C</span>
+<div>
+<div class="fig-eyebrow">C · Tech stack
+</div>
+<h2>Python 3.12 stdlib + PyYAML CLI, OSCAL v0.1 schema, pytest/ruff, and GitHub Actions
+</h2>
+</div>
+</div>
+<div class="fig-scroll">
+<svg class="fig" viewBox="0 0 1040 340" role="img" aria-labelledby="oscal-skills-guardrails-fig-stack-t" xmlns="http://www.w3.org/2000/svg">
+<title id="oscal-skills-guardrails-fig-stack-t">oscal-skills-guardrails technology stack</title>
+
+<desc>Minimal Python and CI stack for OSCAL skill validation.</desc>
+
+<rect x="24" y="20" width="992" height="92" rx="6" fill="#ffffff" stroke="#2d3142"/>
+<text x="40" y="46" class="name" fill="#2d3142">CI &amp; CLI entry</text>
+
+<text x="40" y="62" class="sub" fill="#4f5d75">Automated PR gate and console script</text>
+
+<rect x="40" y="72" width="162" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.28)"/>
+<text x="48" y="86" class="key" fill="#2d3142">skill-guardrails 
+<tspan fill="#5c6578">CLI</tspan></text>
+
+<text x="48" y="97" class="sub" fill="#4f5d75">Main policy runner</text>
+
+<rect x="212" y="72" width="148" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.28)"/>
+<text x="220" y="86" class="key" fill="#2d3142">skill-gate 
+<tspan fill="#5c6578">Actions</tspan></text>
+
+<text x="220" y="97" class="sub" fill="#4f5d75">PR/push compliance gate</text>
+
+<rect x="24" y="124" width="992" height="92" rx="6" fill="#eb6c36" fill-opacity="0.10" stroke="#eb6c36"/>
+<text x="40" y="150" class="name" fill="#2d3142">Policy engine</text>
+
+<text x="40" y="166" class="sub" fill="#4f5d75">OSCAL loader, registry, and results</text>
+
+<rect x="40" y="176" width="136" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.28)"/>
+<text x="48" y="190" class="key" fill="#2d3142">Python 
+<tspan fill="#5c6578">3.12</tspan></text>
+
+<text x="48" y="201" class="sub" fill="#4f5d75">Core evaluator &amp; registry</text>
+
+<rect x="186" y="176" width="119" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.28)"/>
+<text x="194" y="190" class="key" fill="#2d3142">pyyaml 
+<tspan fill="#5c6578">&gt;=6.0.1</tspan></text>
+
+<text x="194" y="201" class="sub" fill="#4f5d75">YAML/OSCAL parsing</text>
+
+<rect x="24" y="228" width="992" height="92" rx="6" fill="#2d3142" fill-opacity="0.05" stroke="#4f5d75"/>
+<text x="40" y="254" class="name" fill="#2d3142">Quality &amp; schema</text>
+
+<text x="40" y="270" class="sub" fill="#4f5d75">OSCAL schema and test suite</text>
+
+<rect x="40" y="280" width="140" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.28)"/>
+<text x="48" y="294" class="key" fill="#2d3142">OSCAL schema 
+<tspan fill="#5c6578">v0.1</tspan></text>
+
+<text x="48" y="305" class="sub" fill="#4f5d75">Skills-guardrails profile</text>
+
+<rect x="190" y="280" width="140" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.28)"/>
+<text x="198" y="294" class="key" fill="#2d3142">pytest / ruff 
+<tspan fill="#5c6578">dev</tspan></text>
+
+<text x="198" y="305" class="sub" fill="#4f5d75">Unit tests and linting</text>
+</svg>
+
+</div>
+<p class="fig-hint">Swipe sideways to see the full figure.
+</p>
+<figcaption>
+<p>Manifest version constraints come directly from pyproject.toml and .github/workflows/skill-gate.yml.
+</p>
+</figcaption>
+</figure>
+</section>
+<section class="view auth" id="sec-D">
+<div class="view-head"><span class="view-letter" aria-hidden="true">D</span>
+<div>
+<div class="fig-eyebrow">D · Authentication
+</div>
+<h2>Offline local CLI and GitHub Actions runner; no external API credentials required
+</h2>
+</div>
+</div>
+<p>skill-guardrails runs entirely offline on local files or inside GitHub Actions with no model API keys or external sign-in.
+</p>
+<div class="table-wrap">
+<table class="grid-table">
+<thead>
+<tr><th scope="col">Method</th><th scope="col">Used by</th><th scope="col">How it works</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="Method">None (local CLI)</td><td data-label="Used by">skill-guardrails</td><td data-label="How it works">Evaluates skill directories and OSCAL profiles directly on disk.</td>
+</tr>
+<tr><td data-label="Method">GitHub Actions token</td><td data-label="Used by">skill-gate.yml</td><td data-label="How it works">Standard CI runner checks out repo and uploads assessment artifacts.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul><li><strong>What is enforced.</strong> Policy allow/deny rules and OSCAL schema validation block non-compliant skill changes in CI.</li><li><strong>What is missing.</strong> Cryptographic signing of skill bundles is outside the v0.1 scope.</li>
+</ul>
+</section>
+<section class="view" id="sec-E">
+<figure id="oscal-skills-guardrails-fig-dfd">
+<div class="view-head"><span class="view-letter" aria-hidden="true">E</span>
+<div>
+<div class="fig-eyebrow">E · Data flow (DFD level 0)
+</div>
+<h2>Context diagram: developer/CI submits skill changes and receives OSCAL assessment results
+</h2>
+</div>
+</div>
+<div class="fig-scroll">
+<svg class="fig" viewBox="0 0 1040 272" role="img" aria-labelledby="oscal-skills-guardrails-fig-dfd-t" xmlns="http://www.w3.org/2000/svg">
+<title id="oscal-skills-guardrails-fig-dfd-t">oscal-skills-guardrails level 0 data flow diagram</title>
+
+<desc>System boundary between developer/GitHub Actions and skill-guardrails evaluator.</desc>
+
+<defs>
+<marker id="oscal-skills-guardrails-fig-dfd-arrow-muted" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#4f5d75"/></marker>
+
+<marker id="oscal-skills-guardrails-fig-dfd-arrowstart-muted" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#4f5d75"/></marker>
+
+<marker id="oscal-skills-guardrails-fig-dfd-arrow-link" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#2e5aa8"/></marker>
+
+<marker id="oscal-skills-guardrails-fig-dfd-arrowstart-link" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#2e5aa8"/></marker>
+
+<marker id="oscal-skills-guardrails-fig-dfd-arrow-soft" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#5c6578"/></marker>
+
+<marker id="oscal-skills-guardrails-fig-dfd-arrowstart-soft" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#5c6578"/></marker>
+
+<marker id="oscal-skills-guardrails-fig-dfd-arrow-accent" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#eb6c36"/></marker>
+
+<marker id="oscal-skills-guardrails-fig-dfd-arrowstart-accent" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#eb6c36"/></marker>
+</defs>
+
+<path d="M248,208 L416,208" fill="none" stroke="#4f5d75" stroke-width="1.25" marker-end="url(#oscal-skills-guardrails-fig-dfd-arrow-muted)" stroke-linejoin="round" stroke-linecap="round" data-edge="dev->sys"/>
+<path d="M624,208 L792,208" fill="none" stroke="#2e5aa8" stroke-width="1.25" marker-end="url(#oscal-skills-guardrails-fig-dfd-arrow-link)" stroke-linejoin="round" stroke-linecap="round" data-edge="sys->art"/>
+<rect x="40" y="168" width="208" height="80" rx="6" fill="#4f5d75" fill-opacity="0.10" stroke="#5c6578"/>
+<text x="50" y="194" class="eyebrow" fill="#5c6578">ACTOR</text>
+
+<text x="50" y="205" class="name" fill="#2d3142">Developer / CI</text>
+
+<text x="50" y="219" class="sub" fill="#4f5d75">Triggers skill-gate</text>
+
+<text x="50" y="230.5" class="sub" fill="#4f5d75">on PR or local CLI</text>
+
+<rect x="416" y="168" width="208" height="80" rx="6" fill="#eb6c36" fill-opacity="0.10" stroke="#eb6c36"/>
+<text x="426" y="194" class="eyebrow" fill="#5c6578">PROCESS 0</text>
+
+<text x="426" y="205" class="name" fill="#2d3142">Skill Guardrails</text>
+
+<text x="426" y="219" class="sub" fill="#4f5d75">OSCAL loader &amp;</text>
+
+<text x="426" y="230.5" class="sub" fill="#4f5d75">policy evaluator</text>
+
+<rect x="792" y="168" width="208" height="80" rx="6" fill="#2d3142" fill-opacity="0.03" stroke="#2d3142" stroke-opacity="0.30"/>
+<text x="802" y="194" class="eyebrow" fill="#5c6578">OUTPUT</text>
+
+<text x="802" y="205" class="name" fill="#2d3142">CI artifacts</text>
+
+<text x="802" y="219" class="sub" fill="#4f5d75">OSCAL Assessment</text>
+
+<text x="802" y="230.5" class="sub" fill="#4f5d75">Results &amp; exit code</text>
+
+<rect x="312" y="192" width="42.64" height="14" fill="#f5f5f5"/>
+<text x="333.32" y="202" class="label" fill="#4f5d75" text-anchor="middle">SKILLS</text>
+
+<rect x="684" y="192" width="48.08" height="14" fill="#f5f5f5"/>
+<text x="708.04" y="202" class="label" fill="#2e5aa8" text-anchor="middle">RESULTS</text>
+</svg>
+
+</div>
+<p class="fig-hint">Swipe sideways to see the full figure.
+</p>
+<div class="legend"><span class="lg-item"><span class="sw" style="background:rgba(79,93,117,0.10);border:1px solid #5c6578"></span>Person</span><span class="lg-item"><span class="sw" style="background:rgba(235,108,54,0.10);border:1px solid #eb6c36"></span>Main output</span><span class="lg-item"><span class="sw" style="background:rgba(45,49,66,0.03);border:1px solid rgba(45,49,66,0.30)"></span>Outside system</span><span class="lg-item">
+<svg width="22" height="8" aria-hidden="true">
+<line x1="0" y1="4" x2="22" y2="4" stroke="#4f5d75" stroke-width="1.25"/></svg>
+Internal</span><span class="lg-item">
+<svg width="22" height="8" aria-hidden="true">
+<line x1="0" y1="4" x2="22" y2="4" stroke="#2e5aa8" stroke-width="1.25"/></svg>
+crosses the system edge</span>
+</div>
+<figcaption>
+<p>Zero outbound network calls during policy evaluation.
+</p>
+</figcaption>
+</figure>
+</section>
+<section class="view" id="sec-F">
+<figure id="oscal-skills-guardrails-fig-erd">
+<div class="view-head"><span class="view-letter" aria-hidden="true">F</span>
+<div>
+<div class="fig-eyebrow">F · Records (ERD level 0)
+</div>
+<h2>Core records linking OSCAL profiles, policy controls, skill entries, and assessment findings
+</h2>
+</div>
+</div>
+<div class="fig-scroll">
+<svg class="fig" viewBox="0 0 1040 272" role="img" aria-labelledby="oscal-skills-guardrails-fig-erd-t" xmlns="http://www.w3.org/2000/svg">
+<title id="oscal-skills-guardrails-fig-erd-t">oscal-skills-guardrails level 0 entity-relationship diagram</title>
+
+<desc>Crow&#x27;s-foot ERD of OscalProfile, PolicyControl, SkillRecord, and AssessmentResult.</desc>
+
+<defs>
+<marker id="oscal-skills-guardrails-fig-erd-arrow-muted" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#4f5d75"/></marker>
+
+<marker id="oscal-skills-guardrails-fig-erd-arrowstart-muted" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#4f5d75"/></marker>
+
+<marker id="oscal-skills-guardrails-fig-erd-arrow-link" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#2e5aa8"/></marker>
+
+<marker id="oscal-skills-guardrails-fig-erd-arrowstart-link" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#2e5aa8"/></marker>
+
+<marker id="oscal-skills-guardrails-fig-erd-arrow-soft" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#5c6578"/></marker>
+
+<marker id="oscal-skills-guardrails-fig-erd-arrowstart-soft" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#5c6578"/></marker>
+
+<marker id="oscal-skills-guardrails-fig-erd-arrow-accent" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#eb6c36"/></marker>
+
+<marker id="oscal-skills-guardrails-fig-erd-arrowstart-accent" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#eb6c36"/></marker>
+
+<marker id="oscal-skills-guardrails-fig-erd-erd-end-one" viewBox="0 0 16 12" markerWidth="20" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,0 V12" fill="none" stroke="#4f5d75" stroke-width="1.25"/></marker>
+
+<marker id="oscal-skills-guardrails-fig-erd-erd-end-zero_one" viewBox="0 0 16 12" markerWidth="20" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M12,0 V12" fill="none" stroke="#4f5d75" stroke-width="1.25"/>
+<circle cx="5" cy="6" r="3.5" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.25"/></marker>
+
+<marker id="oscal-skills-guardrails-fig-erd-erd-end-many" viewBox="0 0 16 12" markerWidth="20" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M4,6 L16,0 M4,6 L16,12" fill="none" stroke="#4f5d75" stroke-width="1.25"/></marker>
+
+<marker id="oscal-skills-guardrails-fig-erd-erd-end-one_many" viewBox="0 0 16 12" markerWidth="20" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,0 V12" fill="none" stroke="#4f5d75" stroke-width="1.25"/>
+<path d="M2,6 L10,0 M2,6 L10,12" fill="none" stroke="#4f5d75" stroke-width="1.25"/></marker>
+
+<marker id="oscal-skills-guardrails-fig-erd-erd-end-zero_many" viewBox="0 0 16 12" markerWidth="20" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+<circle cx="4" cy="6" r="3.5" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.25"/>
+<path d="M12,6 L4,0 M12,6 L4,12" fill="none" stroke="#4f5d75" stroke-width="1.25"/></marker>
+
+<marker id="oscal-skills-guardrails-fig-erd-erd-start-one" viewBox="0 0 16 12" markerWidth="20" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M6,0 V12" fill="none" stroke="#4f5d75" stroke-width="1.25"/></marker>
+
+<marker id="oscal-skills-guardrails-fig-erd-erd-start-zero_one" viewBox="0 0 16 12" markerWidth="20" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M4,0 V12" fill="none" stroke="#4f5d75" stroke-width="1.25"/>
+<circle cx="11" cy="6" r="3.5" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.25"/></marker>
+
+<marker id="oscal-skills-guardrails-fig-erd-erd-start-many" viewBox="0 0 16 12" markerWidth="20" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M12,6 L0,0 M12,6 L0,12" fill="none" stroke="#4f5d75" stroke-width="1.25"/></marker>
+
+<marker id="oscal-skills-guardrails-fig-erd-erd-start-one_many" viewBox="0 0 16 12" markerWidth="20" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M6,0 V12" fill="none" stroke="#4f5d75" stroke-width="1.25"/>
+<path d="M14,6 L6,0 M14,6 L6,12" fill="none" stroke="#4f5d75" stroke-width="1.25"/></marker>
+
+<marker id="oscal-skills-guardrails-fig-erd-erd-start-zero_many" viewBox="0 0 16 12" markerWidth="20" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+<circle cx="12" cy="6" r="3.5" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.25"/>
+<path d="M4,6 L12,0 M4,6 L12,12" fill="none" stroke="#4f5d75" stroke-width="1.25"/></marker>
+</defs>
+
+<path d="M248,64 L416,64" fill="none" stroke="#4f5d75" stroke-width="1.25" marker-start="url(#oscal-skills-guardrails-fig-erd-erd-start-one)" marker-end="url(#oscal-skills-guardrails-fig-erd-erd-end-one_many)" stroke-linejoin="round" stroke-linecap="round" data-edge="prof->ctrl"/>
+<path d="M520,104 L520,168" fill="none" stroke="#4f5d75" stroke-width="1.25" marker-start="url(#oscal-skills-guardrails-fig-erd-erd-start-one)" marker-end="url(#oscal-skills-guardrails-fig-erd-erd-end-zero_many)" stroke-linejoin="round" stroke-linecap="round" data-edge="ctrl->res"/>
+<path d="M880,104 L880,184 Q880,192 872,192 L624,192" fill="none" stroke="#4f5d75" stroke-width="1.25" marker-start="url(#oscal-skills-guardrails-fig-erd-erd-start-one)" marker-end="url(#oscal-skills-guardrails-fig-erd-erd-end-zero_many)" stroke-linejoin="round" stroke-linecap="round" data-edge="skill->res"/>
+<rect x="40" y="24" width="208" height="80" rx="6" fill="#2d3142" fill-opacity="0.05" stroke="#4f5d75"/>
+<text x="50" y="50" class="eyebrow" fill="#5c6578">OSCAL</text>
+
+<text x="50" y="61" class="name" fill="#2d3142">OscalProfile</text>
+
+<text x="50" y="75" class="key" fill="#2d3142">id, version, rules</text>
+
+<text x="50" y="86.5" class="sub" fill="#4f5d75">Policy bundle</text>
+
+<rect x="416" y="24" width="208" height="80" rx="6" fill="#2d3142" fill-opacity="0.05" stroke="#4f5d75"/>
+<text x="426" y="50" class="eyebrow" fill="#5c6578">OSCAL</text>
+
+<text x="426" y="61" class="name" fill="#2d3142">PolicyControl</text>
+
+<text x="426" y="75" class="key" fill="#2d3142">control_id, action</text>
+
+<text x="426" y="86.5" class="sub" fill="#4f5d75">Allow/deny check</text>
+
+<rect x="792" y="24" width="208" height="80" rx="6" fill="#eb6c36" fill-opacity="0.10" stroke="#eb6c36"/>
+<text x="802" y="50" class="eyebrow" fill="#5c6578">TARGET</text>
+
+<text x="802" y="61" class="name" fill="#2d3142">SkillRecord</text>
+
+<text x="802" y="75" class="key" fill="#2d3142">name, path, meta</text>
+
+<text x="802" y="86.5" class="sub" fill="#4f5d75">Registered agent skill</text>
+
+<rect x="416" y="168" width="208" height="80" rx="6" fill="#2d3142" fill-opacity="0.05" stroke="#4f5d75"/>
+<text x="426" y="194" class="eyebrow" fill="#5c6578">OSCAL</text>
+
+<text x="426" y="205" class="name" fill="#2d3142">AssessmentResult</text>
+
+<text x="426" y="219" class="key" fill="#2d3142">status, findings</text>
+
+<text x="426" y="230.5" class="sub" fill="#4f5d75">Gate evidence JSON</text>
+
+<rect x="308" y="48" width="48.08" height="14" fill="#f5f5f5"/>
+<text x="332.04" y="58" class="label" fill="#4f5d75" text-anchor="middle">SELECTS</text>
+
+<rect x="524" y="128" width="58.96" height="14" fill="#f5f5f5"/>
+<text x="553.48" y="138" class="label" fill="#4f5d75" text-anchor="middle">EVALUATES</text>
+
+<rect x="716" y="176" width="75.28" height="14" fill="#f5f5f5"/>
+<text x="753.64" y="186" class="label" fill="#4f5d75" text-anchor="middle">PRODUCED FOR</text>
+</svg>
+
+</div>
+<p class="fig-hint">Swipe sideways to see the full figure.
+</p>
+<div class="legend"><span class="lg-item"><span class="sw" style="background:rgba(45,49,66,0.05);border:1px solid #4f5d75"></span>Data store</span><span class="lg-item"><span class="sw" style="background:rgba(235,108,54,0.10);border:1px solid #eb6c36"></span>Main output</span><span class="lg-item">
+<svg width="22" height="8" aria-hidden="true">
+<line x1="0" y1="4" x2="22" y2="4" stroke="#4f5d75" stroke-width="1.25"/></svg>
+Internal</span><span class="lg-item">
+<svg width="28" height="12" aria-hidden="true">
+<line x1="0" y1="6" x2="12" y2="6" stroke="#4f5d75" stroke-width="1.25"/>
+<path d="M16,6 L28,1 M16,6 L28,11" fill="none" stroke="#4f5d75" stroke-width="1.25"/>
+<path d="M12,1 V11" fill="none" stroke="#4f5d75" stroke-width="1.25"/></svg>
+Crow's foot: one / many</span><span class="lg-item">
+<svg width="28" height="12" aria-hidden="true">
+<circle cx="6" cy="6" r="3.5" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.25"/>
+<path d="M14,1 V11" fill="none" stroke="#4f5d75" stroke-width="1.25"/></svg>
+Circle: optional</span>
+</div>
+<figcaption>
+<p>Conceptual ERD derived from tests/test_oscal_loader.py, test_policy.py, test_registry.py, and test_oscal_results.py.
+</p>
+</figcaption>
+</figure>
+</section>
+<section class="view appendix" id="sec-G">
+<div class="view-head"><span class="view-letter" aria-hidden="true">G</span>
+<div>
+<div class="fig-eyebrow">G · Framework
+</div>
+<h2>Zero-framework deterministic Python + PyYAML OSCAL gate
+</h2>
+</div>
+</div>
+<p>Intentionally avoids heavy runtime frameworks, depending only on PyYAML (&gt;=6.0.1) so CI gates stay fast and auditable.
+</p>
+</section>
+<footer>
+<p><strong>Sources.</strong> sw30labs/oscal-skills-guardrails commit be75e6f (2026-12-27): pyproject.toml, .github/workflows/skill-gate.yml, docs/.
+</p>
+<p><a href="https://github.com/sw30labs/oscal-skills-guardrails">Repository on GitHub</a> · <a href="https://pages.nist.gov/OSCAL/">NIST OSCAL</a>
+</p>
+<p>2026-12-27
+</p>
+</footer>
+</main>
+</body>
+</html>

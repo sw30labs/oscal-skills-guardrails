@@ -257,3 +257,7 @@ static scanner this wraps · [oscal-agent-guardrails](https://github.com/ai-agen
 ## License
 
 Apache-2.0
+
+## Repository profile
+
+- [View the repository profile](https://sw30labs.github.io/oscal-skills-guardrails/profile/)

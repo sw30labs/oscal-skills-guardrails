@@ -12,14 +12,14 @@ skill-guardrails = "deepagent_skill_guardrails.cli:main"
 
 [project.optional-dependencies]
 deepagents = [
-  "deepagents==0.7.58",
+  "deepagents>=0.7.13",
   "langchain-mcp-adapters==0.3.2",
 ]
 mcp = [
   "mcp==1.30.0",
 ]
 judge = [
-  "langchain==1.7.1",
+  "langchain==1.4.10",
 ]
 dev = [
   "pytest==9.2.0",
